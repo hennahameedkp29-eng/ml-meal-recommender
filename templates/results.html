@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Meal Recommendations</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>🍽️ Recommended Meals</h1>
+        {% if recipes %}
+            {% for recipe in recipes %}
+                <div class="recipe-card">
+                    <h2>{{ recipe.name }}</h2>
+                    <p><strong>Time:</strong> {{ recipe.minutes }} minutes</p>
+                    <p><strong>Calories:</strong> {{ recipe.calories }} kcal</p>
+                    <p><strong>Protein:</strong> {{ recipe.protein }} g</p>
+                    <h4>🧾 Ingredients:</h4>
+                    <ul>
+                        {% for ing in recipe.ingredients %}
+                            <li>{{ ing }}</li>
+                        {% endfor %}
+                    </ul>
+                    <h4>👩‍🍳 Steps:</h4>
+                    <ol>
+                        {% for step in recipe.steps %}
+                            <li>{{ step }}</li>
+                        {% endfor %}
+                    </ol>
+                </div>
+            {% endfor %}
+        {% else %}
+            <p>No matching recipes found.</p>
+        {% endif %}
+        <a href="/">🔙 Go Back</a>
+    </div>
+</body>
+</html>

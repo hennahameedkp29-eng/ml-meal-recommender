@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Meal Recommender</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>🍽️ Meal Recommender</h1>
+        <form method="POST" action="/recommend">
+            <label style="color: white;">Calories:</label>
+            <input type="number" name="calories" required><br>
+
+            <label style="color: white;">Protein (g):</label>
+            <input type="number" name="protein" required><br>
+
+            <label style="color: white;">Time Available (min):</label>
+            <input type="number" name="time_available" required><br>
+
+            <label style="color: white;">Diet Type:</label>
+            <select name="diet_type">
+                <option>Select</option>
+                <option value="vegetarian">Vegetarian</option>
+                <option value="non_vegetarian">Non-Vegetarian</option>
+            </select><br>
+
+            <label style="color: white;">Allergens (comma-separated):</label>
+            <input type="text" name="allergens"><br>
+
+            <label style="color: white;">Preferred Ingredients:</label>
+            <input type="text" name="ingredient_pref"><br>
+
+            <button type="submit">Recommend Meals</button>
+        </form>
+    </div>
+</body>
+</html>
